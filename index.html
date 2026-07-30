@@ -472,6 +472,293 @@
       line-height: 1.6;
     }
 
+    /* Pain Points Section */
+    .pain {
+      padding: 80px 0 96px;
+      position: relative;
+    }
+
+    .pain-eyebrow {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .pain-eyebrow span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(251, 146, 60, 0.1);
+      border: 1px solid rgba(251, 146, 60, 0.2);
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fb923c;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .pain-eyebrow span::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fb923c;
+      box-shadow: 0 0 8px rgba(251, 146, 60, 0.6);
+    }
+
+    .pain-title {
+      text-align: center;
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      max-width: 820px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .pain-title .pain-highlight {
+      background: linear-gradient(135deg, #fb923c 0%, #ef4444 60%, #ec4899 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .pain-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 16px;
+      margin-bottom: 56px;
+      max-width: 620px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto 40px;
+    }
+
+    .pain-card {
+      position: relative;
+      background: rgba(15, 21, 34, 0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(251, 146, 60, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 28px 26px 30px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+
+    .pain-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(251, 146, 60, 0.5), rgba(239, 68, 68, 0.4), transparent);
+      opacity: 0.7;
+    }
+
+    .pain-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+      padding: 1px;
+      background: linear-gradient(135deg, transparent 0%, rgba(251, 146, 60, 0.15) 50%, rgba(239, 68, 68, 0.1) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .pain-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(251, 146, 60, 0.25);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.45), 0 0 30px rgba(251, 146, 60, 0.06);
+    }
+
+    .pain-card:hover::after {
+      opacity: 1;
+    }
+
+    .pain-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .pain-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(251, 146, 60, 0.22), rgba(239, 68, 68, 0.14));
+      border: 1px solid rgba(251, 146, 60, 0.22);
+    }
+
+    .pain-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .pain-stat-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fca5a5;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pain-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .pain-card p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* Pain → Solution transition */
+    .pain-result-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .pain-result {
+      position: relative;
+      background: linear-gradient(135deg, rgba(251, 146, 60, 0.08) 0%, rgba(239, 68, 68, 0.06) 50%, rgba(236, 72, 153, 0.05) 100%);
+      border: 1px solid rgba(251, 146, 60, 0.18);
+      border-radius: var(--radius-xl);
+      padding: 32px 36px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .pain-result::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 360px;
+      height: 120px;
+      background: radial-gradient(ellipse at center, rgba(251, 146, 60, 0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .pain-result-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.22);
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fca5a5;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .pain-result h3 {
+      font-size: clamp(20px, 2.8vw, 26px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      line-height: 1.3;
+      color: #fff;
+    }
+
+    .pain-result h3 .pain-warn {
+      color: #fb923c;
+    }
+
+    .pain-result p {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.7;
+      max-width: 560px;
+      margin: 0 auto 22px;
+    }
+
+    .pain-solution-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 22px;
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--violet) 100%);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 0 0 rgba(99, 102, 241, 0);
+    }
+
+    .pain-solution-cta:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35), 0 0 0 1px rgba(255,255,255,0.08) inset;
+    }
+
+    .pain-solution-cta svg {
+      width: 15px;
+      height: 15px;
+      transition: transform 0.3s ease;
+    }
+
+    .pain-solution-cta:hover svg {
+      transform: translateX(3px);
+    }
+
+    .pain-connector {
+      display: flex;
+      justify-content: center;
+      padding: 22px 0 6px;
+    }
+
+    .pain-connector svg {
+      width: 22px;
+      height: 48px;
+      opacity: 0.5;
+    }
+
     /* Form section */
     .form-section {
       padding: 48px 0 100px;
@@ -751,6 +1038,18 @@
       .hero-bullet {
         padding: 18px;
       }
+
+      .pain {
+        padding: 64px 0 72px;
+      }
+
+      .pain-grid {
+        gap: 16px;
+      }
+
+      .pain-card {
+        padding: 22px 20px 24px;
+      }
     }
 
     @media (max-width: 768px) {
@@ -758,6 +1057,16 @@
         grid-template-columns: 1fr;
         max-width: 420px;
         gap: 14px;
+      }
+
+      .pain-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        gap: 14px;
+      }
+
+      .pain-result {
+        padding: 26px 22px;
       }
 
       .features-grid {
@@ -858,6 +1167,33 @@
 
       .features {
         padding: 56px 0 72px;
+      }
+
+      .pain {
+        padding: 48px 0 56px;
+      }
+
+      .pain-title {
+        font-size: clamp(24px, 7vw, 32px);
+      }
+
+      .pain-subtitle {
+        margin-bottom: 40px;
+        font-size: 15px;
+      }
+
+      .pain-card {
+        padding: 22px 20px 24px;
+      }
+
+      .pain-icon {
+        width: 40px;
+        height: 40px;
+      }
+
+      .pain-icon svg {
+        width: 20px;
+        height: 20px;
       }
 
       .section-subtitle {
@@ -1022,6 +1358,136 @@
             </div>
             <strong>Intent + meetings</strong>
             <span>Replies are scored; interested leads get a booking link automatically.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pain Points / The Problem -->
+    <section class="pain">
+      <div class="container">
+        <div class="pain-eyebrow reveal">
+          <span>The Problem</span>
+        </div>
+        <h2 class="pain-title reveal reveal-delay-1">
+          Most agencies we talk to do this <span class="pain-highlight">every single week.</span><br/>Sound familiar?
+        </h2>
+        <p class="pain-subtitle reveal reveal-delay-2">
+          The current way of winning local business clients is broken — scattered, manual, and inconsistent.
+          Here's what it usually looks like:
+        </p>
+
+        <div class="pain-grid">
+          <div class="pain-card reveal reveal-delay-1">
+            <div class="pain-card-top">
+              <div class="pain-icon">
+                <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="painIcon1" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fb923c"/>
+                      <stop offset="100%" stop-color="#ef4444"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="10" cy="10" r="6" stroke="url(#painIcon1)" stroke-width="1.8" opacity="0.9"/>
+                  <path d="M14.5 14.5L18 18" stroke="url(#painIcon1)" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M5.5 10H14.5M10 5.5V14.5" stroke="url(#painIcon1)" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+                  <path d="M16.5 3.5L18.5 5.5M18.5 3.5L16.5 5.5" stroke="url(#painIcon1)" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="pain-stat-badge">5–10 hrs / week</span>
+            </div>
+            <h3>Burned by manual scraping</h3>
+            <p>
+              Every week, 5–10 hours disappear into manually combing Google Maps and directories just to surface new local businesses.
+              That's revenue-generating time you'll never get back.
+            </p>
+          </div>
+
+          <div class="pain-card reveal reveal-delay-2">
+            <div class="pain-card-top">
+              <div class="pain-icon">
+                <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="painIcon2" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fb923c"/>
+                      <stop offset="100%" stop-color="#ef4444"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="2.5" y="3.5" width="6" height="5" rx="1.2" stroke="url(#painIcon2)" stroke-width="1.6" transform="rotate(-8 5.5 6)"/>
+                  <rect x="8" y="5.5" width="6" height="5" rx="1.2" stroke="url(#painIcon2)" stroke-width="1.6" transform="rotate(4 11 8)"/>
+                  <rect x="13.5" y="7.5" width="6" height="5" rx="1.2" stroke="url(#painIcon2)" stroke-width="1.6" transform="rotate(14 16.5 10)"/>
+                  <path d="M6.5 11L10 13.5L15.5 10.5" stroke="url(#painIcon2)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="2 2.5" opacity="0.7"/>
+                </svg>
+              </div>
+              <span class="pain-stat-badge">3–4 tools</span>
+            </div>
+            <h3>A Frankenstein tool stack</h3>
+            <p>
+              Scraper here, email finder there, a separate outreach tool, then your calendar. 3–4 different tools cobbled together with
+              copy-paste, spreadsheets, and duct tape — with zero consistency between them.
+            </p>
+          </div>
+
+          <div class="pain-card reveal reveal-delay-3">
+            <div class="pain-card-top">
+              <div class="pain-icon">
+                <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="painIcon3" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fb923c"/>
+                      <stop offset="100%" stop-color="#ef4444"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="3" y="4" width="16" height="14" rx="2" stroke="url(#painIcon3)" stroke-width="1.7"/>
+                  <path d="M3.5 7H18.5M7 11H15M7 14.5H12.5" stroke="url(#painIcon3)" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+                  <path d="M5.5 17.5L11 14.5L16.5 17.5" stroke="url(#painIcon3)" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
+                  <path d="M15.5 2.5C16.3284 2.5 17 3.17157 17 4V5.5" stroke="url(#painIcon3)" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+                </svg>
+              </div>
+              <span class="pain-stat-badge">Templated</span>
+            </div>
+            <h3>Generic AI email bloat</h3>
+            <p>
+              Pasting niche details and business names into ChatGPT or Claude to "personalize" your outreach — only to get generic,
+              template-y messages that blend in with every other cold pitch in their inbox.
+            </p>
+          </div>
+        </div>
+
+        <div class="pain-connector reveal reveal-delay-4" aria-hidden="true">
+          <svg viewBox="0 0 22 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="arrowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fb923c" stop-opacity="0.6"/>
+                <stop offset="50%" stop-color="#ef4444" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#6366f1" stop-opacity="1"/>
+              </linearGradient>
+            </defs>
+            <path d="M11 2V42M11 42L4 35M11 42L18 35" stroke="url(#arrowGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="pain-result-wrap">
+          <div class="pain-result reveal reveal-delay-5">
+            <div class="pain-result-label">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M6 1L6.8 4.5L10.5 4.5L7.4 6.7L8.5 10.5L6 8.2L3.5 10.5L4.6 6.7L1.5 4.5L5.2 4.5L6 1Z" fill="#fb923c"/>
+              </svg>
+              End Result
+            </div>
+            <h3>
+              And <span class="pain-warn">still</span> — consistency breaks, lead quality drops, and your pipeline feels like a guess.
+            </h3>
+            <p>
+              You're spending all week on the motions of outreach without the predictable output you need.
+              That's why we built <strong style="color:var(--text); font-weight:600;">AutoOutreach</strong> — to replace every piece of this mess with one focused workflow.
+            </p>
+            <a href="#join" class="pain-solution-cta">
+              Get early access &rarr;
+              <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M5.5 3.5L9.5 7.5L5.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
           </div>
         </div>
       </div>
