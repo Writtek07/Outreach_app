@@ -18,18 +18,30 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #0b0f19;
-      --bg-accent: #111827;
-      --text: #e5e7eb;
-      --text-muted: #9ca3af;
-      --primary: #6366f1; /* indigo */
-      --primary-hover: #4f46e5;
-      --border: #1f2937;
-      --card-bg: #0f1522;
+      --bg: #0a0e1a;
+      --bg-warm: #0b0d12;
+      --bg-surface: rgba(255, 255, 255, 0.03);
+      --bg-card: rgba(15, 21, 34, 0.6);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --indigo: #6366f1;
+      --violet: #8b5cf6;
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      --border: rgba(148, 163, 184, 0.12);
+      --border-glow: rgba(99, 102, 241, 0.3);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.4);
+      --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.2);
     }
 
     * {
@@ -38,13 +50,19 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(1200px 800px at 20% -10%, #1e293b 0%, #0b0f19 45%),
-                  radial-gradient(1200px 800px at 80% -10%, #312e81 0%, #0b0f19 45%),
-                  var(--bg);
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.7;
+      font-size: 16px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     a {
@@ -53,20 +71,115 @@
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
+    /* Aurora Background */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      overflow: hidden;
+    }
+
+    .aurora-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.5;
+      will-change: transform;
+    }
+
+    .aurora-blob-1 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.6) 0%, transparent 70%);
+      top: -200px;
+      left: -150px;
+      animation: aurora-float-1 22s ease-in-out infinite alternate;
+    }
+
+    .aurora-blob-2 {
+      width: 550px;
+      height: 550px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.5) 0%, transparent 70%);
+      top: -100px;
+      right: -150px;
+      animation: aurora-float-2 26s ease-in-out infinite alternate;
+    }
+
+    .aurora-blob-3 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.35) 0%, transparent 70%);
+      top: 300px;
+      left: 30%;
+      animation: aurora-float-3 30s ease-in-out infinite alternate;
+    }
+
+    @keyframes aurora-float-1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(80px, 60px) scale(1.15); }
+    }
+
+    @keyframes aurora-float-2 {
+      0% { transform: translate(0, 0) scale(1.1); }
+      100% { transform: translate(-60px, 80px) scale(1); }
+    }
+
+    @keyframes aurora-float-3 {
+      0% { transform: translate(0, 0) scale(0.9); }
+      100% { transform: translate(40px, -60px) scale(1.1); }
+    }
+
+    /* Subtle Grid Pattern */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.06) 1px, transparent 0);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+    }
+
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: reveal-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .reveal-delay-1 { animation-delay: 0.08s; }
+    .reveal-delay-2 { animation-delay: 0.16s; }
+    .reveal-delay-3 { animation-delay: 0.24s; }
+    .reveal-delay-4 { animation-delay: 0.32s; }
+    .reveal-delay-5 { animation-delay: 0.40s; }
+    .reveal-delay-6 { animation-delay: 0.48s; }
+    .reveal-delay-7 { animation-delay: 0.56s; }
+
+    @keyframes reveal-up {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     /* Header */
     header {
-      padding: 24px 0;
+      padding: 18px 0;
       border-bottom: 1px solid var(--border);
-      background: rgba(11, 15, 25, 0.6);
-      backdrop-filter: blur(8px);
+      background: rgba(10, 14, 26, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 100;
     }
 
     .header-inner {
@@ -76,189 +189,753 @@
     }
 
     .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-weight: 700;
-      font-size: 18px;
+      font-size: 17px;
       letter-spacing: -0.02em;
     }
 
-    .logo span {
-      color: var(--primary);
+    .logo-icon {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .logo-wordmark {
+      color: var(--text);
+    }
+
+    .logo-accent {
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--violet) 50%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 800;
     }
 
     .cta-button {
-      background: var(--primary);
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--violet) 100%);
       color: #fff;
-      padding: 10px 18px;
-      border-radius: 10px;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
       font-weight: 600;
       font-size: 14px;
-      transition: background 0.2s ease, transform 0.1s ease;
+      letter-spacing: -0.01em;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 0 0 rgba(99, 102, 241, 0);
+      border: 1px solid rgba(255,255,255,0.1);
     }
 
     .cta-button:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
+      transform: translateY(-1.5px);
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35), 0 0 0 1px rgba(255,255,255,0.08) inset;
+    }
+
+    .cta-button:active {
+      transform: translateY(0);
+    }
+
+    .cta-button:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.35), 0 8px 24px rgba(99, 102, 241, 0.2);
     }
 
     /* Hero */
     .hero {
-      padding: 80px 0 40px;
+      padding: 96px 0 64px;
       text-align: center;
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--indigo);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--emerald), var(--cyan));
+      box-shadow: 0 0 8px var(--emerald);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.85); }
     }
 
     .hero h1 {
-      font-size: clamp(28px, 5vw, 44px);
-      line-height: 1.15;
+      font-size: clamp(36px, 6.5vw, 64px);
+      line-height: 1.08;
       font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 16px;
+      letter-spacing: -0.035em;
+      margin-bottom: 22px;
+      max-width: 980px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-headline-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-glow-ring {
+      position: absolute;
+      width: 120%;
+      height: 160%;
+      top: -30%;
+      left: -10%;
+      background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.08) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: -1;
     }
 
     .hero h1 .highlight {
-      background: linear-gradient(90deg, #a5b4fc, #6366f1);
+      background: linear-gradient(120deg, var(--indigo) 0%, var(--violet) 45%, var(--cyan) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      background-size: 200% 100%;
+      animation: gradient-sweep 8s ease-in-out infinite;
     }
 
-    .hero p {
-      font-size: clamp(16px, 2.5vw, 18px);
+    @keyframes gradient-sweep {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .hero-subhead {
+      font-size: clamp(16px, 2vw, 18px);
       color: var(--text-muted);
-      max-width: 720px;
-      margin: 0 auto 32px;
+      max-width: 760px;
+      margin: 0 auto 48px;
+      line-height: 1.75;
+      font-weight: 400;
     }
 
+    /* Hero Visual */
+    .hero-visual-wrap {
+      position: relative;
+      max-width: 880px;
+      margin: 0 auto 56px;
+    }
+
+    .hero-visual {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md), 0 0 60px rgba(99, 102, 241, 0.1);
+    }
+
+    .hero-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(10, 14, 26, 0.75) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(255,255,255,0.06);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0.85;
+    }
+
+    .hero-visual-border-glow {
+      position: absolute;
+      inset: -1px;
+      border-radius: var(--radius-xl);
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.4), rgba(139, 92, 246, 0.15) 40%, transparent 70%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.8;
+    }
+
+    /* Hero Bullets */
     .hero-bullets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      justify-content: center;
-      margin-bottom: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
     }
 
     .hero-bullet {
-      background: var(--card-bg);
+      position: relative;
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      padding: 14px 18px;
-      border-radius: 12px;
-      font-size: 14px;
-      max-width: 280px;
+      border-radius: var(--radius-lg);
+      padding: 24px;
       text-align: left;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+
+    .hero-bullet::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+      padding: 1px;
+      background: linear-gradient(135deg, transparent 0%, rgba(99, 102, 241, 0.15) 50%, transparent 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .hero-bullet:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-glow);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.5), 0 0 30px rgba(99, 102, 241, 0.08);
+    }
+
+    .hero-bullet:hover::before {
+      opacity: 1;
+    }
+
+    .bullet-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.15));
+      border: 1px solid rgba(99, 102, 241, 0.2);
+    }
+
+    .bullet-icon svg {
+      width: 20px;
+      height: 20px;
     }
 
     .hero-bullet strong {
       display: block;
-      margin-bottom: 4px;
-      font-weight: 600;
+      margin-bottom: 6px;
+      font-weight: 700;
+      font-size: 15px;
       color: #fff;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-bullet span {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
     }
 
     /* Form section */
     .form-section {
-      padding: 40px 0 80px;
+      padding: 48px 0 100px;
+      position: relative;
     }
 
     .form-card {
-      background: var(--card-bg);
+      position: relative;
+      background: rgba(15, 21, 34, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      max-width: 800px;
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      max-width: 860px;
       margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .form-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--indigo), var(--violet), var(--cyan), transparent);
+      opacity: 0.7;
+    }
+
+    .form-card-glow {
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 500px;
+      height: 160px;
+      background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .form-heading-wrap {
+      text-align: center;
+      margin-bottom: 28px;
     }
 
     .form-card h2 {
-      font-size: 22px;
+      font-size: clamp(24px, 3.5vw, 32px);
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
     }
 
-    .form-card p {
+    .form-card .form-subtext {
       color: var(--text-muted);
-      font-size: 14px;
-      margin-bottom: 20px;
+      font-size: 15px;
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.18);
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #86efac;
+    }
+
+    .trust-pill svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
     }
 
     /* Embedded Google Form */
+    .form-embed-container {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px var(--border), var(--shadow-md);
+    }
+
+    .form-embed-container::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-md);
+      pointer-events: none;
+      z-index: 2;
+      box-shadow: inset 0 0 60px rgba(10, 14, 26, 0.25);
+    }
+
     .google-form-embed {
       width: 100%;
-      height: 900px; /* adjust based on your form length */
+      height: 900px;
       border: none;
-      border-radius: 12px;
-      background: #0b0f19;
+      display: block;
+      background: #ffffff;
     }
 
     /* Features / How it works */
     .features {
-      padding: 60px 0 80px;
+      padding: 80px 0 100px;
+      position: relative;
+    }
+
+    .features-eyebrow {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .features-eyebrow span {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 16px;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
     }
 
     .section-title {
       text-align: center;
-      font-size: clamp(22px, 4vw, 28px);
+      font-size: clamp(26px, 4vw, 36px);
       font-weight: 700;
       margin-bottom: 12px;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
     }
 
     .section-subtitle {
       text-align: center;
       color: var(--text-muted);
-      font-size: 14px;
-      margin-bottom: 40px;
+      font-size: 16px;
+      margin-bottom: 56px;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
     }
 
     .features-grid {
+      position: relative;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .features-connector {
+      display: none;
     }
 
     .feature-card {
-      background: var(--card-bg);
+      position: relative;
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+      padding: 1px;
+      background: linear-gradient(135deg, transparent 0%, rgba(99, 102, 241, 0.2) 50%, transparent 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-glow);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.45), 0 0 30px rgba(99, 102, 241, 0.08);
+    }
+
+    .feature-card:hover::before {
+      opacity: 1;
+    }
+
+    .feature-step-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(139, 92, 246, 0.15));
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      position: relative;
+    }
+
+    .feature-step-badge span {
+      background: linear-gradient(135deg, var(--indigo), var(--violet), var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 800;
     }
 
     .feature-card h3 {
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 8px;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+      color: #fff;
     }
 
     .feature-card p {
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--text-muted);
+      line-height: 1.7;
     }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 24px 0;
-      color: var(--text-muted);
-      font-size: 13px;
+      padding: 32px 0;
+      color: var(--text-dim);
+      font-size: 13.5px;
       text-align: center;
+      background: rgba(10, 14, 26, 0.4);
     }
 
-    /* Responsive tweaks */
-    @media (max-width: 640px) {
+    footer .footer-line-1 {
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
       .hero {
-        padding: 60px 0 30px;
+        padding: 72px 0 48px;
       }
-      .form-card {
+
+      .hero-bullets {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+
+      .hero-bullet {
         padding: 18px;
       }
+    }
+
+    @media (max-width: 768px) {
+      .hero-bullets {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        gap: 14px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      header {
+        padding: 14px 0;
+      }
+
+      .logo {
+        font-size: 16px;
+        gap: 8px;
+      }
+
+      .logo-icon {
+        width: 24px;
+        height: 24px;
+      }
+
+      .cta-button {
+        padding: 8px 16px;
+        font-size: 13px;
+      }
+
+      .hero {
+        padding: 56px 0 36px;
+      }
+
+      .eyebrow {
+        font-size: 11px;
+        padding: 5px 14px;
+        margin-bottom: 22px;
+        letter-spacing: 0.07em;
+      }
+
+      .hero h1 {
+        font-size: clamp(30px, 8.5vw, 44px);
+        letter-spacing: -0.03em;
+        margin-bottom: 18px;
+      }
+
+      .hero-subhead {
+        margin-bottom: 36px;
+        font-size: 15.5px;
+      }
+
+      .hero-visual-wrap {
+        margin-bottom: 40px;
+      }
+
+      .hero-visual {
+        border-radius: var(--radius-lg);
+      }
+
+      .form-section {
+        padding: 24px 0 72px;
+      }
+
+      .form-card {
+        padding: 28px 20px;
+        border-radius: var(--radius-lg);
+      }
+
+      .trust-row {
+        gap: 8px;
+        margin-bottom: 22px;
+      }
+
+      .trust-pill {
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+
+      .form-heading-wrap {
+        margin-bottom: 22px;
+      }
+
+      .form-card h2 {
+        font-size: 22px;
+      }
+
+      .form-card .form-subtext {
+        font-size: 14px;
+      }
+
       .google-form-embed {
-        height: 1000px;
+        height: 1050px;
+      }
+
+      .features {
+        padding: 56px 0 72px;
+      }
+
+      .section-subtitle {
+        margin-bottom: 40px;
+        font-size: 15px;
+      }
+
+      .feature-card {
+        padding: 22px;
+      }
+
+      .feature-step-badge {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+        margin-bottom: 14px;
+      }
+
+      footer {
+        padding: 28px 0;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .cta-button {
+        padding: 8px 12px;
+        font-size: 12.5px;
+      }
+
+      .logo {
+        font-size: 15px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .aurora-blob {
+        animation: none !important;
       }
     }
   </style>
 </head>
 <body>
+  <!-- Aurora Background -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-blob aurora-blob-1"></div>
+    <div class="aurora-blob aurora-blob-2"></div>
+    <div class="aurora-blob aurora-blob-3"></div>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
   <header>
     <div class="container header-inner">
-      <div class="logo">Auto<span>Outreach</span></div>
-      <a href="#join" class="cta-button">Join waitlist</a>
+      <a href="#" class="logo reveal reveal-delay-1" aria-label="AutoOutreach">
+        <svg class="logo-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="50%" stop-color="#8b5cf6"/>
+              <stop offset="100%" stop-color="#22d3ee"/>
+            </linearGradient>
+          </defs>
+          <circle cx="14" cy="14" r="13" stroke="url(#logoGrad)" stroke-width="1.5" opacity="0.4"/>
+          <path d="M7 10C7 8.343 8.343 7 10 7H15C16.657 7 18 8.343 18 10V15C18 16.657 16.657 18 15 18H10C8.343 18 7 16.657 7 15V10Z" fill="url(#logoGrad)" opacity="0.85"/>
+          <path d="M16 11.5C16 11.2239 16.2239 11 16.5 11C17.8807 11 19 12.1193 19 13.5C19 14.8807 17.8807 16 16.5 16C16.2239 16 16 15.7761 16 15.5V11.5Z" fill="#22d3ee"/>
+          <circle cx="9.5" cy="9.5" r="1.5" fill="#22d3ee"/>
+          <path d="M13 11.5L14.5 13L13 14.5" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+        </svg>
+        <span class="logo-wordmark">Auto<span class="logo-accent">Outreach</span></span>
+      </a>
+      <a href="#join" class="cta-button reveal reveal-delay-2">Join waitlist</a>
     </div>
   </header>
 
@@ -266,28 +943,85 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <h1>
-          Turn a city + business type into a calendar full of
-          <span class="highlight">sales meetings</span>
+        <div class="reveal reveal-delay-1">
+          <span class="eyebrow">Private Beta — Limited Spots</span>
+        </div>
+        <h1 class="reveal reveal-delay-2">
+          <span class="hero-headline-wrap">
+            <span class="hero-glow-ring" aria-hidden="true"></span>
+            Turn a city + business type into a calendar full of<br/><span class="highlight">sales meetings</span>
+          </span>
         </h1>
-        <p>
+        <p class="hero-subhead reveal reveal-delay-3">
           AutoOutreach automatically discovers new local businesses in your target area,
           runs niche‑specific email sequences (websites, chatbots, marketing, etc.),
           qualifies interest, and books meetings for you all in one place.
         </p>
 
+        <div class="hero-visual-wrap reveal reveal-delay-4">
+          <div class="hero-visual">
+            <div class="hero-visual-border-glow" aria-hidden="true"></div>
+            <img
+              src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Abstract%203D%20render%20of%20interconnected%20nodes%20and%20glowing%20data%20pathways%20floating%20over%20a%20dark%20deep%20blue%20gradient%20background%2C%20minimalist%2C%20premium%20tech%20aesthetic%2C%20soft%20purple%20and%20cyan%20glow%2C%20depth%20of%20field%2C%20cinematic%20lighting%2C%20isometric%20perspective%2C%20elegant%2C%20high%20end%20SaaS%20visual&image_size=landscape_16_9"
+              alt="AutoOutreach data visualization"
+              loading="eager"
+            />
+          </div>
+        </div>
+
         <div class="hero-bullets">
-          <div class="hero-bullet">
+          <div class="hero-bullet reveal reveal-delay-4">
+            <div class="bullet-icon">
+              <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="iconGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#6366f1"/>
+                    <stop offset="100%" stop-color="#22d3ee"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="9" cy="9" r="5.25" stroke="url(#iconGrad1)" stroke-width="1.8"/>
+                <path d="M13 13L16.5 16.5" stroke="url(#iconGrad1)" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="9" cy="9" r="2" fill="url(#iconGrad1)" opacity="0.35"/>
+              </svg>
+            </div>
             <strong>Daily discovery</strong>
-            New businesses in your city automatically added to your pipeline.
+            <span>New businesses in your city automatically added to your pipeline.</span>
           </div>
-          <div class="hero-bullet">
+          <div class="hero-bullet reveal reveal-delay-5">
+            <div class="bullet-icon">
+              <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="iconGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#8b5cf6"/>
+                    <stop offset="100%" stop-color="#6366f1"/>
+                  </linearGradient>
+                </defs>
+                <path d="M4 4.5H13.5C14.3284 4.5 15 5.17157 15 6V15.5C15 16.3284 14.3284 17 13.5 17H4C3.17157 17 2.5 16.3284 2.5 15.5V6C2.5 5.17157 3.17157 4.5 4 4.5Z" stroke="url(#iconGrad2)" stroke-width="1.8" rx="1.5"/>
+                <path d="M5 8H12.5M5 11.5H12.5M5 15H9" stroke="url(#iconGrad2)" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+                <path d="M6 2.5H14.5C15.3284 2.5 16 3.17157 16 4V12" stroke="url(#iconGrad2)" stroke-width="1.8" stroke-linecap="round" opacity="0.5"/>
+              </svg>
+            </div>
             <strong>Niche playbooks</strong>
-            Custom emails for every niche be it websites, chatbots, ads, or more.
+            <span>Custom emails for every niche be it websites, chatbots, ads, or more.</span>
           </div>
-          <div class="hero-bullet">
+          <div class="hero-bullet reveal reveal-delay-6">
+            <div class="bullet-icon">
+              <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="iconGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#22d3ee"/>
+                    <stop offset="100%" stop-color="#8b5cf6"/>
+                  </linearGradient>
+                </defs>
+                <rect x="3.5" y="2.5" width="13" height="15" rx="2.5" stroke="url(#iconGrad3)" stroke-width="1.8"/>
+                <path d="M3.5 7.5H16.5" stroke="url(#iconGrad3)" stroke-width="1.8"/>
+                <path d="M7 11H13.5M7 13.5H11" stroke="url(#iconGrad3)" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+                <circle cx="14.5" cy="5" r="1" fill="#34d399"/>
+                <path d="M11 4.5C11.5523 4.5 12 4.05228 12 3.5C12 2.94772 11.5523 2.5 11 2.5C10.4477 2.5 10 2.94772 10 3.5C10 4.05228 10.4477 4.5 11 4.5Z" fill="#6366f1" opacity="0.7"/>
+              </svg>
+            </div>
             <strong>Intent + meetings</strong>
-            Replies are scored; interested leads get a booking link automatically.
+            <span>Replies are scored; interested leads get a booking link automatically.</span>
           </div>
         </div>
       </div>
@@ -296,22 +1030,47 @@
     <!-- Waitlist form -->
     <section id="join" class="form-section">
       <div class="container">
-        <div class="form-card">
-          <h2>Join the private beta waitlist</h2>
-          <p>
-            We’re onboarding a small group of agencies and consultants first.
-            Fill out the form to get early access and discounted pricing.
-          </p>
+        <div class="form-card reveal reveal-delay-2">
+          <div class="form-card-glow" aria-hidden="true"></div>
+          <div class="form-heading-wrap">
+            <h2>Join the private beta waitlist</h2>
+            <p class="form-subtext">
+              We're onboarding a small group of agencies and consultants first.
+              Fill out the form to get early access and discounted pricing.
+            </p>
+          </div>
 
-          <!-- PASTE YOUR GOOGLE FORM IFRAME BELOW -->
-          <iframe
-            class="google-form-embed"
-            src="https://forms.gle/8pSibrUmy4DwcyqE6"
-            title="Waitlist Form"
-          >
-          </iframe>
-          <!-- END GOOGLE FORM IFRAME -->
+          <div class="trust-row">
+            <span class="trust-pill">
+              <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M2.8 7L5.8 10L11.2 4" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              No spam — ever
+            </span>
+            <span class="trust-pill">
+              <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M2.8 7L5.8 10L11.2 4" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Priority onboarding
+            </span>
+            <span class="trust-pill">
+              <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M2.8 7L5.8 10L11.2 4" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Founding member pricing
+            </span>
+          </div>
 
+          <div class="form-embed-container">
+            <iframe
+              class="google-form-embed"
+              src="https://forms.gle/8pSibrUmy4DwcyqE6"
+              title="Waitlist Form"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+            >
+            </iframe>
+          </div>
         </div>
       </div>
     </section>
@@ -319,34 +1078,41 @@
     <!-- How it works / features -->
     <section class="features">
       <div class="container">
-        <h2 class="section-title">How AutoOutreach works</h2>
-        <p class="section-subtitle">
-          One focused workflow instead of 4–5 separate tools.
+        <div class="features-eyebrow reveal">
+          <span>How it works</span>
+        </div>
+        <h2 class="section-title reveal reveal-delay-1">One focused workflow instead of 4–5 separate tools.</h2>
+        <p class="section-subtitle reveal reveal-delay-2">
+          From discovery to booked meeting — everything runs on autopilot.
         </p>
 
         <div class="features-grid">
-          <div class="feature-card">
+          <div class="feature-card reveal reveal-delay-1">
+            <div class="feature-step-badge"><span>1</span></div>
             <h3>1. Define your territory</h3>
             <p>
               Pick a city/area and business type (e.g., dentists in Bengaluru).
               AutoOutreach scrapes new listings.
             </p>
           </div>
-          <div class="feature-card">
+          <div class="feature-card reveal reveal-delay-2">
+            <div class="feature-step-badge"><span>2</span></div>
             <h3>2. Enrich & segment</h3>
             <p>
               We extract contact details, detect tech stack (website, chat, etc.),
-              and segment leads by “maturity” so you can tailor your pitch.
+              and segment leads by "maturity" so you can tailor your pitch.
             </p>
           </div>
-          <div class="feature-card">
+          <div class="feature-card reveal reveal-delay-3">
+            <div class="feature-step-badge"><span>3</span></div>
             <h3>3. Run niche playbooks</h3>
             <p>
               Choose a playbook (websites, chatbots, marketing). We send
               multi‑step, personalized email sequences and follow‑ups.
             </p>
           </div>
-          <div class="feature-card">
+          <div class="feature-card reveal reveal-delay-4">
+            <div class="feature-step-badge"><span>4</span></div>
             <h3>4. Qualify & book meetings</h3>
             <p>
               Replies are classified by intent. Interested prospects receive
@@ -360,14 +1126,24 @@
 
   <footer>
     <div class="container">
-      Built for agencies and consultants selling to local businesses.
-      <br />
-      © <span id="year"></span> AutoOutreach. All rights reserved.
+      <div class="footer-line-1">Built for agencies and consultants selling to local businesses.</div>
+      &copy; <span id="year"></span> AutoOutreach. All rights reserved.
     </div>
   </footer>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+      anchor.addEventListener('click', function(e) {
+        var targetId = this.getAttribute('href').slice(1);
+        var target = document.getElementById(targetId);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
   </script>
 </body>
 </html>
