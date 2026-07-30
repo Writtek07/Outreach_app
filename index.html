@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AutoOutreach — Automated Local Business Outreach</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Turn a city + business type into a calendar full of sales meetings. Automated discovery, niche-specific outreach, and meeting booking for local businesses." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --bg-accent: #111827;
+      --text: #e5e7eb;
+      --text-muted: #9ca3af;
+      --primary: #6366f1; /* indigo */
+      --primary-hover: #4f46e5;
+      --border: #1f2937;
+      --card-bg: #0f1522;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(1200px 800px at 20% -10%, #1e293b 0%, #0b0f19 45%),
+                  radial-gradient(1200px 800px at 80% -10%, #312e81 0%, #0b0f19 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 25, 0.6);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .cta-button {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .cta-button:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 40px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(90deg, #a5b4fc, #6366f1);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: clamp(16px, 2.5vw, 18px);
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-bullets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    .hero-bullet {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      max-width: 280px;
+      text-align: left;
+    }
+
+    .hero-bullet strong {
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* Form section */
+    .form-section {
+      padding: 40px 0 80px;
+    }
+
+    .form-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .form-card h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .form-card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    /* Embedded Google Form */
+    .google-form-embed {
+      width: 100%;
+      height: 900px; /* adjust based on your form length */
+      border: none;
+      border-radius: 12px;
+      background: #0b0f19;
+    }
+
+    /* Features / How it works */
+    .features {
+      padding: 60px 0 80px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(22px, 4vw, 28px);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 40px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      color: var(--text-muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 640px) {
+      .hero {
+        padding: 60px 0 30px;
+      }
+      .form-card {
+        padding: 18px;
+      }
+      .google-form-embed {
+        height: 1000px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="logo">Auto<span>Outreach</span></div>
+      <a href="#join" class="cta-button">Join waitlist</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <h1>
+          Turn a city + business type into a calendar full of
+          <span class="highlight">sales meetings</span>
+        </h1>
+        <p>
+          AutoOutreach automatically discovers new local businesses in your target area,
+          runs niche‑specific email sequences (websites, chatbots, marketing, etc.),
+          qualifies interest, and books meetings for you all in one place.
+        </p>
+
+        <div class="hero-bullets">
+          <div class="hero-bullet">
+            <strong>Daily discovery</strong>
+            New businesses in your city automatically added to your pipeline.
+          </div>
+          <div class="hero-bullet">
+            <strong>Niche playbooks</strong>
+            Custom emails for every niche be it websites, chatbots, ads, or more.
+          </div>
+          <div class="hero-bullet">
+            <strong>Intent + meetings</strong>
+            Replies are scored; interested leads get a booking link automatically.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Waitlist form -->
+    <section id="join" class="form-section">
+      <div class="container">
+        <div class="form-card">
+          <h2>Join the private beta waitlist</h2>
+          <p>
+            We’re onboarding a small group of agencies and consultants first.
+            Fill out the form to get early access and discounted pricing.
+          </p>
+
+          <!-- PASTE YOUR GOOGLE FORM IFRAME BELOW -->
+          <iframe
+            class="google-form-embed"
+            src="https://forms.gle/8pSibrUmy4DwcyqE6"
+            title="Waitlist Form"
+          >
+          </iframe>
+          <!-- END GOOGLE FORM IFRAME -->
+
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works / features -->
+    <section class="features">
+      <div class="container">
+        <h2 class="section-title">How AutoOutreach works</h2>
+        <p class="section-subtitle">
+          One focused workflow instead of 4–5 separate tools.
+        </p>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <h3>1. Define your territory</h3>
+            <p>
+              Pick a city/area and business type (e.g., dentists in Bengaluru).
+              AutoOutreach scrapes new listings.
+            </p>
+          </div>
+          <div class="feature-card">
+            <h3>2. Enrich & segment</h3>
+            <p>
+              We extract contact details, detect tech stack (website, chat, etc.),
+              and segment leads by “maturity” so you can tailor your pitch.
+            </p>
+          </div>
+          <div class="feature-card">
+            <h3>3. Run niche playbooks</h3>
+            <p>
+              Choose a playbook (websites, chatbots, marketing). We send
+              multi‑step, personalized email sequences and follow‑ups.
+            </p>
+          </div>
+          <div class="feature-card">
+            <h3>4. Qualify & book meetings</h3>
+            <p>
+              Replies are classified by intent. Interested prospects receive
+              a booking link; meetings show up directly in your calendar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Built for agencies and consultants selling to local businesses.
+      <br />
+      © <span id="year"></span> AutoOutreach. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
